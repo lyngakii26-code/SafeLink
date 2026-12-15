@@ -1,0 +1,15 @@
+# Dependencies and build output
+node_modules/
+dist/
+website/node_modules/.cache/
+
+# Secrets and local deployment settings
+.env*
+.vercel/
+
+# Logs and caches
+*.log
+__pycache__/
+*.pyc
+docs/build_log.txt
+website/build_final.txt
