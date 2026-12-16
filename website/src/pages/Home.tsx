@@ -26,7 +26,7 @@ function Hero() {
             <span className="h-1.5 w-1.5 rounded-full bg-accent-400" /> Product design studio · Nairobi
           </p>
           <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-            Designing Practical Digital Solutions for Everyday Problems
+            Designing Digital Solutions for Everyday Problems
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
             SafeLink Technologies is a company focused on solving real challenges in education, communities and local

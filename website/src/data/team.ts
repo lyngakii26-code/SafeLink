@@ -9,6 +9,7 @@ export interface TeamMember {
   focus: string[];
   fixmyhood: string;
   email?: string;
+  linkedin?: string;
 }
 
 /** Order follows how the team leads an engagement. Photos live in /public/team. */
@@ -27,6 +28,7 @@ export const team: TeamMember[] = [
     focus: ['Project planning', 'Stakeholder coordination', 'Milestone tracking', 'Documentation'],
     fixmyhood: 'Planned the FixMyHood milestones, coordinated the deliverables and presentations, and kept requirements, designs and the prototype consistent.',
     email: 'serenadaniels11@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/serena-chepchirchir-9b0a81290',
   },
   {
     slug: 'danson-ngenya',
@@ -42,6 +44,7 @@ export const team: TeamMember[] = [
     focus: ['Design strategy', 'Design critique', 'Interaction design', 'Usability principles'],
     fixmyhood: 'Led the comparison of the Map-First, Feed-First and Hybrid alternatives and the guiding-question evaluation that selected the hybrid dashboard.',
     email: 'dansonkinyanjui10@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/danson-ngenya',
   },
   {
     slug: 'lyn-munene',
@@ -57,6 +60,7 @@ export const team: TeamMember[] = [
     focus: ['User research', 'Wireframing and prototyping', 'Visual design', 'Accessibility'],
     fixmyhood: 'Designed the report flow, the privacy preview, the status labels and the interactive prototype, including the moderator console.',
     email: 'gakiimunene20@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/lyn-munene05',
   },
   {
     slug: 'nicholus-mugo',
@@ -72,5 +76,6 @@ export const team: TeamMember[] = [
     focus: ['Cost analysis', 'Budgeting', 'Sustainability planning', 'Technology value review'],
     fixmyhood: 'Reviewed the cost and sustainability of the selected stack, including hosting, map tiles and why in-app notifications come before SMS.',
     email: 'nickimugo@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/nicholas-mugo-29b641325',
   },
 ];

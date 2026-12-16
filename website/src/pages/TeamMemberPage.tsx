@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router';
-import { ArrowLeft, Mail, MapPinned } from 'lucide-react';
+import { ArrowLeft, Linkedin, Mail, MapPinned } from 'lucide-react';
 import { Section } from '../components/ui/Section';
 import TeamCard, { Avatar } from '../components/ui/TeamCard';
 import { company, team } from '../data/company';
@@ -25,9 +25,22 @@ export default function TeamMemberPage() {
             <div>
               <h1 className="text-4xl font-extrabold text-white sm:text-5xl">{member.name}</h1>
               <p className="mt-2 text-lg font-semibold text-accent-300">{member.role}</p>
-              <a href={`mailto:${email}`} className="mt-4 inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white">
-                <Mail className="h-4 w-4" aria-hidden /> {email}
-              </a>
+              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <a href={`mailto:${email}`} className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white">
+                  <Mail className="h-4 w-4" aria-hidden /> {email}
+                </a>
+                {member.linkedin && (
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white"
+                  >
+                    <Linkedin className="h-4 w-4" aria-hidden /> LinkedIn
+                    <span className="sr-only"> profile of {member.name} (opens in a new tab)</span>
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>

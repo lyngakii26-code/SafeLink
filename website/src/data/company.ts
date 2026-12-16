@@ -172,7 +172,7 @@ export const approach = [
 export { team, type TeamMember } from './team';
 
 export const docs = {
-  presentation: '/docs/FixMyHood_Presentation.pdf',
+  presentation: '/docs/FixMyHood_Presentation.pptx',
   analysis: '/docs/FixMyHood_Project_Analysis.docx',
 };
 
@@ -182,7 +182,7 @@ export const deliverables = [
   { part: 'Part 3', title: 'Design alternatives and evaluation', href: '/work/fixmyhood#alternatives', status: 'Complete' },
   { part: 'Part 4', title: 'Prototype and evaluation plan', href: '/work/fixmyhood/prototype', status: 'Complete' },
   { part: 'Part 5', title: 'Evaluation', href: '/work/fixmyhood#evaluation', status: 'Heuristic, accessibility and walkthrough results' },
-  { part: 'Part 6', title: 'Final presentation (PDF)', href: '/docs/FixMyHood_Presentation.pdf', status: 'Complete' },
+  { part: 'Part 6', title: 'Final presentation (PowerPoint)', href: '/docs/FixMyHood_Presentation.pptx', status: 'Complete' },
   { part: 'Report', title: 'Full project analysis (Word)', href: '/docs/FixMyHood_Project_Analysis.docx', status: 'Complete' },
 ];
 

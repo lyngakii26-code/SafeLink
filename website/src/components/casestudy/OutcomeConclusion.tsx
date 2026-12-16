@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import fmh from '../../content/fixmyhood.json';
 import { deliverables, docs } from '../../data/company';
 import { CsSection, SubHeading } from './Parts';
+import SlideViewer from './SlideViewer';
 
 export function Outcome() {
   return (
@@ -28,7 +29,7 @@ export function Outcome() {
 export function Conclusion() {
   const resources = [
     { icon: Smartphone, title: 'Interactive prototype', text: 'Nine resident screens and the moderator console', to: '/work/fixmyhood/prototype' },
-    { icon: Presentation, title: 'Presentation (PDF)', text: 'The FixMyHood project presentation', href: docs.presentation },
+    { icon: Presentation, title: 'Presentation (PowerPoint)', text: 'The FixMyHood project presentation', href: docs.presentation },
     { icon: FileText, title: 'Full project analysis (Word)', text: 'Requirements, designs, prototype and evaluation plan', href: docs.analysis },
   ];
   return (
@@ -37,6 +38,11 @@ export function Conclusion() {
         {fmh.conclusion.map((p) => (
           <p key={p.slice(0, 24)}>{p}</p>
         ))}
+      </div>
+
+      <div id="presentation" className="mt-12 scroll-mt-28">
+        <SubHeading>Project presentation</SubHeading>
+        <SlideViewer />
       </div>
 
       <SubHeading>Project resources</SubHeading>
@@ -59,7 +65,7 @@ export function Conclusion() {
               {r.to ? (
                 <Link to={r.to} className="card card-hover group block h-full p-6">{inner}</Link>
               ) : (
-                <a href={r.href} target="_blank" rel="noopener" className="card card-hover group block h-full p-6">{inner}</a>
+                <a href={r.href} download className="card card-hover group block h-full p-6">{inner}</a>
               )}
             </li>
           );
@@ -84,7 +90,7 @@ export function Conclusion() {
                   {d.href.startsWith('/') && !d.href.startsWith('/docs') ? (
                     <Link to={d.href} className="font-semibold text-accent-700 hover:text-accent-800">{d.title}</Link>
                   ) : (
-                    <a href={d.href} target="_blank" rel="noopener" className="font-semibold text-accent-700 hover:text-accent-800">{d.title}</a>
+                    <a href={d.href} download className="font-semibold text-accent-700 hover:text-accent-800">{d.title}</a>
                   )}
                 </td>
                 <td className="px-5 py-3 text-slate-700">{d.status}</td>

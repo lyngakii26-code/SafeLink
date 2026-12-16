@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { FileText, Menu, X } from 'lucide-react';
-import { docs, navLinks } from '../../data/company';
+import { navLinks } from '../../data/company';
 import Logo from '../ui/Logo';
+
+const PRESENTATION_VIEWER = '/work/fixmyhood#presentation';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => setOpen(false), [pathname, hash]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -47,16 +49,13 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <a
-            href={docs.presentation}
-            target="_blank"
-            rel="noopener"
+          <Link
+            to={PRESENTATION_VIEWER}
             className="inline-flex items-center gap-1.5 rounded-full border border-accent-700 px-4 py-2.5 text-sm font-semibold text-accent-800 transition hover:bg-accent-700 hover:text-white"
           >
             <FileText className="h-4 w-4" aria-hidden />
             Presentation
-            <span className="sr-only">(PDF, opens in a new tab)</span>
-          </a>
+          </Link>
           <Link
             to="/contact"
             className="hidden items-center rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-700 xl:inline-flex"
@@ -96,16 +95,13 @@ export default function Navbar() {
               </li>
             ))}
             <li>
-              <a
-                href={docs.presentation}
-                target="_blank"
-                rel="noopener"
+              <Link
+                to={PRESENTATION_VIEWER}
                 className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-medium text-navy-900 hover:bg-accent-100 hover:text-accent-800"
               >
                 <FileText className="h-5 w-5 text-accent-700" aria-hidden />
-                Presentation (PDF)
-                <span className="sr-only">, opens in a new tab</span>
-              </a>
+                Presentation
+              </Link>
             </li>
             <li className="pt-2">
               <Link

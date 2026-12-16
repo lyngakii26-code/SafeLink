@@ -63,9 +63,9 @@
       "initials": "BK",
       "name": "Brian Kamau, 21",
       "role": "Student resident (primary) · 3rd-year BSc student, Gachororo area",
-      "quote": "I need to know if the route past Gate B is safe tonight and whether our hostel water pump is broken, without putting my phone number in a public group.",
+      "quote": "I need to know if the route past Gate B is safe tonight, without putting my phone number in a public group.",
       "background": "Lives in the Gachororo area near Gate B and walks home after evening labs. Uses a mid-range Android phone on intermittent 4G bundles.",
-      "goals": ["Filter recent safety concerns by landmark", "Report a past mugging anonymously", "Track hostel water cuts"],
+      "goals": ["Check recent safety concerns near Gate B before walking home", "Report a past mugging anonymously", "Follow updates on concerns along his route"],
       "frustrations": ["Fears retaliation if his identity leaks", "Loses posts when data drops", "Heavy pages eat his bundle"],
       "design": "Offline draft saving, anonymous by default, lightweight text-first views"
     },
@@ -73,10 +73,10 @@
       "initials": "GN",
       "name": "Grace Njeri, 38",
       "role": "Long-term resident (primary) · Juja South",
-      "quote": "Every week someone forwards an old message and the whole estate panics. I just want to know what is true and when it will be fixed.",
-      "background": "Small business owner and household head who has lived in Juja for seven years. Prefers Kiswahili.",
-      "goals": ["Monitor recurring utility outages", "Know when a disruption started and whether it is still ongoing", "See resolution updates"],
-      "frustrations": ["Unverified forwards cause panic", "No resolution timelines", "Long English-only forms"],
+      "quote": "Old messages get forwarded and people panic. I just want to know what is true and when it will be fixed.",
+      "background": "Runs a small business and has lived in Juja for seven years. Prefers Kiswahili.",
+      "goals": ["Track water and power cuts in her estate", "Know if a cut is still ongoing", "See when it is fixed"],
+      "frustrations": ["Old forwarded alerts cause panic", "No word on when services return", "Forms are long and English-only"],
       "design": "Clear corroboration and confirmation labels, status history, Kiswahili toggle"
     },
     {
