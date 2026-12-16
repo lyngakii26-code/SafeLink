@@ -23,7 +23,7 @@ export default function Work() {
             <span className="inline-flex rounded-full bg-accent-500 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
               Main case study
             </span>
-            <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-600">
               {featured.sector} · {featured.year}
             </p>
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{featured.name}</h2>
@@ -32,7 +32,7 @@ export default function Work() {
             <dl className="mt-6 grid gap-4 sm:grid-cols-2">
               {fmh.facts.map((f) => (
                 <div key={f.label}>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">{f.label}</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{f.label}</dt>
                   <dd className="mt-1 text-sm font-medium text-navy-900">{f.value}</dd>
                 </div>
               ))}

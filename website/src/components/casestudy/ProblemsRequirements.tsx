@@ -67,7 +67,7 @@ export function Requirements() {
       id="requirements"
       number="05"
       title="Requirements, domain and technology"
-      intro={`${fmh.requirements.length} requirements, classified by type and prioritised as Must, Should or Could have. ${must} are Must have. They will be revalidated against research findings.`}
+      intro={`${fmh.requirements.length} requirements, classified by type and prioritised as Must, Should or Could have. ${must} are Must have.`}
     >
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter requirements by type">
         {TYPES.map((t) => (
@@ -122,6 +122,41 @@ export function Requirements() {
         ))}
       </ol>
       <p className="mt-4 rounded-2xl border-l-4 border-accent-600 bg-accent-50 p-5 text-sm text-navy-900">{fmh.lifecycleNote}</p>
+
+      <SubHeading>How other community platforms moderate</SubHeading>
+      <div className="card overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-sm">
+          <thead className="bg-mist text-xs uppercase tracking-wider text-slate-600">
+            <tr>
+              <th scope="col" className="px-5 py-3">Platform</th>
+              <th scope="col" className="px-5 py-3">What it does</th>
+              <th scope="col" className="px-5 py-3">What FixMyHood takes from it</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {fmh.platformLessons.map((p) => (
+              <tr key={p.platform}>
+                <th scope="row" className="px-5 py-3 align-top font-semibold text-navy-900">{p.platform}</th>
+                <td className="px-5 py-3 align-top text-slate-700">{p.practice}</td>
+                <td className="px-5 py-3 align-top font-medium text-navy-900">{p.lesson}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <SubHeading>FixMyHood moderation rules</SubHeading>
+      <ol className="grid gap-4 md:grid-cols-2">
+        {fmh.moderationRules.map((r, i) => (
+          <li key={r.title} className="flex gap-4 rounded-2xl border border-slate-200 p-5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-900 text-sm font-bold text-white">{i + 1}</span>
+            <div>
+              <p className="font-bold text-navy-900">{r.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-700">{r.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
 
       <SubHeading>Privacy tiers (Kenya Data Protection Act, 2019)</SubHeading>
       <div className="card overflow-x-auto">

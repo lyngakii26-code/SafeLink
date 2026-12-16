@@ -9,7 +9,8 @@ import { Overview, Problem } from '../components/casestudy/OverviewProblem';
 import UsersSection from '../components/casestudy/UsersSection';
 import { ProblemsOpportunities, Requirements } from '../components/casestudy/ProblemsRequirements';
 import { Alternatives, SelectedDesign } from '../components/casestudy/AlternativesSelected';
-import { Evaluation, PrototypeSection } from '../components/casestudy/PrototypeEval';
+import { PrototypeSection } from '../components/casestudy/PrototypeEval';
+import { Evaluation } from '../components/casestudy/EvaluationSection';
 import { Conclusion, Outcome } from '../components/casestudy/OutcomeConclusion';
 
 const toc = [
@@ -21,7 +22,7 @@ const toc = [
   ['alternatives', 'Design alternatives'],
   ['selected', 'Selected design'],
   ['prototype', 'Prototype'],
-  ['evaluation', 'Evaluation plan'],
+  ['evaluation', 'Evaluation'],
   ['outcome', 'Outcome and insights'],
   ['conclusion', 'Conclusion'],
 ] as const;

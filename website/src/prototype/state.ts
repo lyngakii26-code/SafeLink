@@ -1,6 +1,7 @@
 import type { Lang } from './i18n';
 import {
   detectPII,
+  gpsAreaId,
   redactPII,
   type AreaId,
   type Kind,
@@ -9,6 +10,9 @@ import {
   type SubId,
   subById,
 } from './data';
+
+/** Moderation rule 5: independent residents needed before a report is community-corroborated. */
+export const CORROBORATION_THRESHOLD = 5;
 
 /** Simulated clock: minutes since Monday 00:00 of the demo week. */
 export const START_NOW = 6 * 1440 + 10 * 60; // Sunday 10:00
@@ -59,7 +63,7 @@ export interface Draft {
   description: string;
   voice: boolean;
   happeningNow?: boolean;
-  eventDay: number; // 0 = today, 1 = yesterday ...
+  eventDay?: number; // 0 = today, 1 = yesterday ... Must be chosen (heuristic finding H2).
   eventTime: string; // HH:MM
   ongoing: boolean;
   source: SourceType;
@@ -122,7 +126,7 @@ export const emptyDraft = (): Draft => ({
   step: 'what',
   description: '',
   voice: false,
-  eventDay: 0,
+  eventDay: undefined,
   eventTime: '',
   ongoing: true,
   source: 'firsthand',
@@ -145,7 +149,7 @@ function seed(
   const kind = subById(sub).kind;
   const history: HistoryItem[] = [{ status: 'submitted', at: submittedAt, note: 'Received by FixMyHood' }];
   let status: Status = 'submitted';
-  if (confirmations >= 3) {
+  if (confirmations >= CORROBORATION_THRESHOLD) {
     status = 'corroborated';
     history.push({ status, at: submittedAt + 90, note: 'Linked with independent resident reports' });
   }
@@ -187,7 +191,7 @@ export function seedReports(): Report[] {
     seed('FMH-1042', 'mugging', 'gachororo', 'Reported mugging on the path near Gachororo stage. Phone and wallet taken. Reporter unhurt.', at(5, 23, 38), at(6, 8, 5), 'firsthand', 1),
     seed('FMH-1039', 'water', 'highpoint', 'No water in several Highpoint hostel blocks since Saturday morning.', at(5, 6), at(5, 7, 10), 'firsthand', 6),
     seed('FMH-1035', 'unsafe_route', 'gate-c', 'Footpath from Gate C towards the hostels is completely dark after 7 pm.', at(4, 21), at(4, 22, 15), 'witnessed', 4),
-    seed('FMH-1044', 'hazard', 'container', 'Open drain beside the road at the Container area, hard to see at night.', at(6, 7, 30), at(6, 7, 50), 'witnessed', 2, { ongoing: true }),
+    seed('FMH-1044', 'hazard', 'container', 'Open drain beside the road at the Container area, hard to see at night.', at(6, 7, 30), at(6, 7, 50), 'witnessed', 4, { ongoing: true }),
     seed('FMH-1031', 'power', 'juja-south', 'Power out across Juja South estates since Thursday evening.', at(3, 18), at(3, 18, 40), 'firsthand', 5, {
       officialSource: 'Kenya Power customer care',
       status: 'resolved',
@@ -259,7 +263,7 @@ const mkToast = (text: string, tone: Toast['tone'] = 'info'): Toast => ({ id: to
 
 export function eventMinutes(d: Pick<Draft, 'eventDay' | 'eventTime'>, now: number): number | undefined {
   const m = /^(\d{1,2}):(\d{2})$/.exec(d.eventTime);
-  if (!m) return undefined;
+  if (!m || d.eventDay === undefined) return undefined;
   const h = Number(m[1]);
   const min = Number(m[2]);
   if (h > 23 || min > 59) return undefined;
@@ -273,7 +277,8 @@ export function validateStep(d: Draft, now: number): Draft['errors'] {
   if (d.step === 'details') {
     if (!d.voice && d.description.trim().length < 10) e.description = 'errDesc';
     const t = eventMinutes(d, now);
-    if (t === undefined) e.time = 'errTime';
+    if (d.eventDay === undefined) e.time = 'errDay';
+    else if (t === undefined) e.time = 'errTime';
     else if (t > now) e.time = 'errFuture';
   }
   if (d.step === 'where' && !d.area) e.area = 'errArea';
@@ -323,7 +328,7 @@ function updateReport(state: State, ref: string, fn: (r: Report) => Report): Sta
 function addConfirmation(state: State, ref: string): State {
   return updateReport(state, ref, (r) => {
     let n: Report = { ...r, confirmations: r.confirmations + 1, following: true };
-    if (n.confirmations >= 3 && n.status === 'submitted') {
+    if (n.confirmations >= CORROBORATION_THRESHOLD && n.status === 'submitted') {
       n = withStatus(n, 'corroborated', state.sim.now, 'Linked with independent resident reports');
     }
     return n;
@@ -432,7 +437,7 @@ export function reducer(state: State, action: Action): State {
     }
     case 'useGps':
       if (!state.sim.gpsAvailable) return { ...state, draft: { ...state.draft, usedGps: false } };
-      return reducer({ ...state, draft: { ...state.draft, usedGps: true } }, { type: 'updateDraft', patch: { area: 'gate-c' } });
+      return reducer({ ...state, draft: { ...state.draft, usedGps: true } }, { type: 'updateDraft', patch: { area: gpsAreaId } });
     case 'redactDraft':
       return { ...state, draft: { ...state.draft, description: redactPII(state.draft.description), piiWarned: false } };
     case 'submit': {

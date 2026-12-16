@@ -68,7 +68,7 @@ export function AppHeader({ state, dispatch, t, title, onBack }: ScreenProps & {
                 type="button"
                 aria-pressed={sim.lang === l}
                 onClick={() => dispatch({ type: 'setLang', lang: l })}
-                className={`min-h-9 min-w-9 rounded-full px-2 text-[11px] font-bold uppercase ${
+                className={`min-h-11 min-w-11 rounded-full px-2 text-[11px] font-bold uppercase ${
                   sim.lang === l ? 'bg-white text-navy-900' : 'text-white/80'
                 }`}
               >
@@ -81,7 +81,7 @@ export function AppHeader({ state, dispatch, t, title, onBack }: ScreenProps & {
             aria-pressed={sim.largeText}
             aria-label={t.textSize}
             onClick={() => dispatch({ type: 'toggleLargeText' })}
-            className={`flex h-9 w-9 items-center justify-center rounded-full ${sim.largeText ? 'bg-white text-navy-900' : 'bg-white/10'}`}
+            className={`flex h-11 w-11 items-center justify-center rounded-full ${sim.largeText ? 'bg-white text-navy-900' : 'bg-white/10'}`}
           >
             <Type className="h-4 w-4" aria-hidden />
           </button>
@@ -89,7 +89,7 @@ export function AppHeader({ state, dispatch, t, title, onBack }: ScreenProps & {
             type="button"
             aria-label={t.help}
             onClick={() => dispatch({ type: 'overlay', overlay: 'help' })}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10"
           >
             <CircleHelp className="h-4 w-4" aria-hidden />
           </button>
@@ -175,20 +175,20 @@ export function ReportCard({ r, props, compact = false }: { r: Report; props: Sc
           <Icon className="h-5 w-5" aria-hidden />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block fs-xs font-semibold uppercase tracking-wide text-slate-500">
+          <span className="block fs-xs font-semibold uppercase tracking-wide text-slate-600">
             {r.kind === 'safety' ? t.safety : t.service}
           </span>
           <span className="block fs-sm font-bold text-navy-900">
             {sub.label[lang]} · {areaById(r.area).label[lang]}
           </span>
-          {!compact && <span className={`mt-0.5 line-clamp-2 block fs-xs ${r.piiPending ? 'italic text-slate-500' : 'text-slate-600'}`}>{desc}</span>}
+          {!compact && <span className={`mt-0.5 line-clamp-2 block fs-xs ${r.piiPending ? 'italic text-slate-600' : 'text-slate-600'}`}>{desc}</span>}
           <span className="mt-1 block fs-xs text-slate-600">
             {r.kind === 'safety' ? t.happenedAt : t.startedAt}: <strong className="text-navy-900">{formatAt(r.eventAt, lang)}</strong> ·{' '}
             {t.submittedAt}: {formatAt(r.submittedAt, lang)}
           </span>
           <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
             <StatusChip status={r.status} lang={lang} small />
-            <span className="fs-xs text-slate-500">{sourceLabel[r.source][lang]}</span>
+            <span className="fs-xs text-slate-600">{sourceLabel[r.source][lang]}</span>
           </span>
         </span>
       </button>
@@ -255,7 +255,7 @@ export function NeighbourhoodMap({
           );
         })}
       </ul>
-      <p className="absolute bottom-1 right-2 text-[9px] text-slate-500">Schematic · © OpenStreetMap contributors</p>
+      <p className="absolute bottom-1 right-2 text-[9px] text-slate-600">Schematic · © OpenStreetMap contributors</p>
     </div>
   );
 }

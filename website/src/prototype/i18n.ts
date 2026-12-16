@@ -96,6 +96,7 @@ const en = {
   // errors
   errSub: 'Choose a category.',
   errDesc: 'Add at least 10 characters, or record a voice note.',
+  errDay: 'Choose the day it happened.',
   errTime: 'Enter a time.',
   errFuture: 'This time is in the future. Check the day and time.',
   errArea: 'Choose an area.',
@@ -242,6 +243,7 @@ const sw: Dict = {
   usage: 'Ripoti yako inatumika kwa taarifa za mtaa tu. Haiwajulishi polisi wala watoa huduma.',
   errSub: 'Chagua aina.',
   errDesc: 'Andika angalau herufi 10, au rekodi ujumbe wa sauti.',
+  errDay: 'Chagua siku lilipotokea.',
   errTime: 'Weka saa.',
   errFuture: 'Muda huu ni wa baadaye. Angalia siku na saa.',
   errArea: 'Chagua eneo.',

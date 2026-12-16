@@ -18,7 +18,7 @@ import type { Lang } from './i18n';
 
 export type Kind = 'safety' | 'service';
 export type SubId = 'mugging' | 'snatching' | 'unsafe_route' | 'hazard' | 'water' | 'power' | 'waste' | 'network';
-export type AreaId = 'gate-c' | 'gachororo' | 'highpoint' | 'juja-south' | 'container' | 'witeithie' | 'campus';
+export type AreaId = 'gate-b' | 'gate-c' | 'gachororo' | 'highpoint' | 'juja-south' | 'container' | 'witeithie' | 'campus';
 export type SourceType = 'firsthand' | 'witnessed' | 'relayed';
 export type Status = 'submitted' | 'corroborated' | 'confirmed' | 'resolved' | 'restricted';
 
@@ -57,7 +57,8 @@ export interface Area {
 
 /** Generalised public areas. Map coordinates are schematic, not real positions. */
 export const areas: Area[] = [
-  { id: 'gate-c', label: { en: 'Near Gate C', sw: 'Karibu na Gate C' }, x: 150, y: 70 },
+  { id: 'gate-b', label: { en: 'Near Gate B', sw: 'Karibu na Gate B' }, x: 95, y: 80 },
+  { id: 'gate-c', label: { en: 'Near Gate C', sw: 'Karibu na Gate C' }, x: 170, y: 55 },
   { id: 'gachororo', label: { en: 'Gachororo', sw: 'Gachororo' }, x: 235, y: 95 },
   { id: 'highpoint', label: { en: 'Highpoint', sw: 'Highpoint' }, x: 80, y: 120 },
   { id: 'container', label: { en: 'Container area', sw: 'Eneo la Container' }, x: 180, y: 140 },
@@ -68,7 +69,7 @@ export const areas: Area[] = [
 export const areaById = (id: AreaId) => areas.find((a) => a.id === id)!;
 
 /** What the simulated GPS resolves to. Only the generalised area is ever shown publicly. */
-export const gpsAreaId: AreaId = 'gate-c';
+export const gpsAreaId: AreaId = 'gate-b';
 
 export const sourceLabel: Record<SourceType, L> = {
   firsthand: { en: 'Firsthand', sw: 'Nilihusika mwenyewe' },
@@ -97,8 +98,8 @@ export const statusMeta: Record<Status, StatusMeta> = {
     icon: Users,
     label: { en: 'Community-corroborated', sw: 'Limeungwa mkono na jamii' },
     explain: {
-      en: 'Three or more residents have independently reported the same thing. This is still not an official confirmation.',
-      sw: 'Wakazi watatu au zaidi wameripoti jambo hilo hilo. Bado si uthibitisho rasmi.',
+      en: 'Five or more residents have independently reported the same thing in this area. This is still not an official confirmation.',
+      sw: 'Wakazi watano au zaidi wameripoti jambo hilo hilo katika eneo hili. Bado si uthibitisho rasmi.',
     },
     tone: 'bg-accent-50 text-accent-800',
   },

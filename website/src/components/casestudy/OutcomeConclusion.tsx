@@ -10,7 +10,7 @@ export function Outcome() {
       id="outcome"
       number="10"
       title="Outcome and key insights"
-      intro="FixMyHood is ready for user evaluation. The requirements, design and prototype give a tested foundation, and the analysis changed how we think about community information."
+      intro="FixMyHood delivers a researched, evaluated and refined design with a working prototype and final moderation rules. The work changed how we think about community information."
     >
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {fmh.insights.map((i, n) => (
@@ -33,23 +33,10 @@ export function Conclusion() {
   ];
   return (
     <CsSection id="conclusion" number="11" title="Conclusion">
-      <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
-        <div className="prose-body text-lg">
-          {fmh.conclusion.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
-        </div>
-        <div className="card p-7">
-          <h3 className="text-lg font-bold">Next steps</h3>
-          <ol className="mt-4 space-y-3">
-            {fmh.nextSteps.map((s, i) => (
-              <li key={s} className="flex gap-3 text-sm text-slate-800">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-white">{i + 1}</span>
-                {s}
-              </li>
-            ))}
-          </ol>
-        </div>
+      <div className="prose-body max-w-3xl text-lg">
+        {fmh.conclusion.map((p) => (
+          <p key={p.slice(0, 24)}>{p}</p>
+        ))}
       </div>
 
       <SubHeading>Project resources</SubHeading>

@@ -16,7 +16,7 @@ export default function ConfirmScreen(props: ScreenProps) {
       <Scroll className="bg-mist p-4">
         <div className="flex flex-col items-center pt-3 text-center" role="status" aria-live="polite">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-            <CheckCircle2 className="h-9 w-9" aria-hidden />
+            <CheckCircle2 className="h-11 w-11" aria-hidden />
           </span>
           <h2 className="mt-3 font-display fs-2xl font-bold text-navy-900">{isConfirm ? t.confirmedTitle : t.sentTitle}</h2>
           {isConfirm && <p className="mt-1 fs-sm text-slate-700">{t.confirmedBody(r.confirmations)}</p>}

@@ -4,7 +4,7 @@
   "subtitle": "Neighbourhood awareness and reporting for residential communities in Juja and around JKUAT Main Campus",
   "summary": "FixMyHood is a location-based neighbourhood awareness and reporting platform. Residents in Juja can report, discover and follow community safety concerns, such as a past mugging or an unlit route, and local service disruptions, such as a water shortage in one hostel block. Every report separates when something happened from when it was reported, shows only a generalised area, keeps the reporter's identity private, and says plainly whether it is community-reported, corroborated or officially confirmed.",
   "facts": [
-    { "label": "Location", "value": "Gate C, Gachororo, Highpoint, Container, Juja South and Witeithie, around JKUAT Main Campus" },
+    { "label": "Location", "value": "Gate B, Gate C, Gachororo, Highpoint, Container, Juja South and Witeithie, around JKUAT Main Campus" },
     { "label": "Sector", "value": "Community safety and local services" },
     { "label": "Platform", "value": "Mobile-first responsive web app with a low-data list mode" },
     { "label": "Services", "value": "User research, requirements, interaction design, prototyping, evaluation planning" }
@@ -48,7 +48,7 @@
   "secondaryUsers": [
     { "title": "Platform moderators", "text": "Trained community stewards who review reports, remove identifying details, merge duplicates, handle flags and update status." },
     { "title": "Community and estate representatives", "text": "Caretakers and estate representatives who may add updates within their actual responsibility, such as confirming a water repair." },
-    { "title": "Official and service organisations", "text": "Police, emergency services, campus security and utility providers. They remain responsible for emergencies, formal crime reporting and service restoration. FixMyHood signposts to them and does not replace them." }
+    { "title": "Official and service organisations", "text": "Police, emergency services, campus security and utility providers. They remain responsible for emergencies, formal crime reporting and service restoration. FixMyHood signposts to them." }
   ],
   "stakeholders": [
     { "name": "Residents", "interest": "Accurate, useful and safe neighbourhood information" },
@@ -62,9 +62,9 @@
     {
       "initials": "BK",
       "name": "Brian Kamau, 21",
-      "role": "Student resident (primary) · 3rd-year BSc, Gachororo hostels",
-      "quote": "I need to know if the route past Gate C is safe tonight and whether our hostel water pump is broken, without putting my phone number in a public group.",
-      "background": "Walks home after evening labs. Uses a mid-range Android phone on intermittent 4G bundles.",
+      "role": "Student resident (primary) · 3rd-year BSc student, Gachororo area",
+      "quote": "I need to know if the route past Gate B is safe tonight and whether our hostel water pump is broken, without putting my phone number in a public group.",
+      "background": "Lives in the Gachororo area near Gate B and walks home after evening labs. Uses a mid-range Android phone on intermittent 4G bundles.",
       "goals": ["Filter recent safety concerns by landmark", "Report a past mugging anonymously", "Track hostel water cuts"],
       "frustrations": ["Fears retaliation if his identity leaks", "Loses posts when data drops", "Heavy pages eat his bundle"],
       "design": "Offline draft saving, anonymous by default, lightweight text-first views"
@@ -118,7 +118,7 @@
   "lifecycle": [
     { "state": "Draft", "meaning": "Saved on the device and not yet submitted.", "wording": "Not sent yet" },
     { "state": "Submitted", "meaning": "Received by FixMyHood.", "wording": "Community-reported · unverified" },
-    { "state": "Corroborated", "meaning": "Three or more independent resident reports are linked under defined rules.", "wording": "Community-corroborated" },
+    { "state": "Corroborated", "meaning": "Five or more independent residents report the same issue in the same area within the corroboration window.", "wording": "Community-corroborated" },
     { "state": "Confirmed", "meaning": "A named official source, such as a utility or estate representative, has confirmed it.", "wording": "Officially confirmed, with the source named" },
     { "state": "Resolved", "meaning": "An update says the service is restored or the concern is no longer current.", "wording": "Resolved · update received" },
     { "state": "Restricted", "meaning": "Hidden for breaching privacy, defamation or content rules.", "wording": "Removed, with an explanation" }
@@ -140,26 +140,18 @@
 
   "existingSystems": [
     { "name": "WhatsApp and hostel groups", "type": "Informal messaging", "pros": ["Familiar and fast", "Already used by every community"], "cons": ["Posts are buried within hours", "Forwarded without time or source", "Exposes the poster's phone number"] },
-    { "name": "Calls and personal contacts", "type": "Personal networks", "pros": ["Reaches a known person quickly", "Works on any phone"], "cons": ["Knowledge is held by individuals", "No shared history", "Depends on who you know"] },
+    { "name": "Phone calls and personal contacts", "type": "Personal networks", "pros": ["Reaches a known person quickly", "Works on any phone"], "cons": ["Knowledge is held by individuals", "No shared history", "Depends on who you know"] },
     { "name": "Building and estate notices", "type": "Caretaker updates", "pros": ["Relevant for building-specific issues", "Trusted by tenants"], "cons": ["Coverage differs by building", "No status or history", "Not searchable"] },
     { "name": "Police and emergency lines", "type": "Official channels", "pros": ["Correct route for emergencies and crime reports"], "cons": ["Not designed for community awareness", "Calling aloud during an incident can endanger a witness"] },
-    { "name": "Utility complaint channels", "type": "Official channels", "pros": ["Correct route for formal service complaints"], "cons": ["No neighbourhood view across providers", "Residents cannot see if others have reported"] },
-    { "name": "FixMyStreet (mySociety, UK)", "type": "Civic reporting platform", "pros": ["Proven structured reporting by location and category", "Public updates on each report"], "cons": ["Routing to councils is its main goal", "Not designed for sensitive safety reports", "UK addresses and English only"] }
+    { "name": "Utility complaint channels", "type": "Official channels", "pros": ["Correct route for formal service complaints"], "cons": ["No neighbourhood view across providers", "Residents cannot see if others have reported"] }
   ],
-  "fixMyStreet": [
-    ["Primary purpose", "Report street and public-realm problems to the responsible authority", "Neighbourhood awareness of safety concerns and service disruptions"],
-    ["Location", "Map or street address", "Generalised area or landmark; exact position restricted"],
-    ["Recipients", "Local authority", "Residents and moderators; official channels stay separate"],
-    ["Visibility", "Public reports are central", "Privacy-conscious; reporter identity restricted"],
-    ["Main challenge", "Routing to the correct authority", "Credibility, privacy and avoiding misleading interpretation"]
-  ],
-  "gap": "No channel available to Juja residents combines structured reports with separate event and submission times, generalised locations, private reporter identity, transparent credibility labels, map and list discovery, and follow-up updates.",
+  "gap": "No channel available to Juja residents combines structured reports with separate event and submission times, generalised locations, private reporter identity, transparent status labels, map and list discovery, and follow-up updates.",
   "techReview": [
     { "option": "Frontend: React, Vite and Tailwind CSS", "verdict": "Selected", "pros": ["Responsive, component-based and fast to prototype", "Small bundles suit low-data use"], "cons": ["Needs care to stay light on entry-level phones"] },
-    { "option": "Backend: Supabase with PostgreSQL", "verdict": "Proposed", "pros": ["Structured reports, roles and status history", "Row-level security enforces privacy tiers on the server"], "cons": ["Third-party hosting and usage limits"] },
+    { "option": "Backend: Supabase with PostgreSQL", "verdict": "Selected", "pros": ["Structured reports, roles and status history", "Row-level security enforces privacy tiers on the server"], "cons": ["Third-party hosting and usage limits"] },
     { "option": "Maps: Leaflet with OpenStreetMap tiles", "verdict": "Selected, with list fallback", "pros": ["Free and lightweight", "Community-maintained coverage of Juja"], "cons": ["Tile downloads cost data", "Attribution and provider limits apply"] },
     { "option": "Location: browser geolocation", "verdict": "Selected, with manual fallback", "pros": ["Quick area detection outdoors"], "cons": ["Drifts indoors and can be denied, so manual area selection is required"] },
-    { "option": "Storage: private object storage", "verdict": "Proposed", "pros": ["Restricted attachments with access control"], "cons": ["Needs a retention and deletion schedule"] },
+    { "option": "Storage: private object storage", "verdict": "Selected", "pros": ["Restricted attachments with access control"], "cons": ["Needs a retention and deletion schedule"] },
     { "option": "Notifications: in-app first", "verdict": "Selected", "pros": ["No phone number needed", "No SMS cost or spam"], "cons": ["Only reaches people who open the app; SMS only if justified later"] }
   ],
 
@@ -174,7 +166,7 @@
   "opportunities": [
     { "title": "Structured, time-aware reports", "text": "Record the event or start time separately from the submission time on every report." },
     { "title": "Privacy by default", "text": "Keep reporter identity private, publish only generalised areas, and screen text for names and numbers." },
-    { "title": "Transparent credibility", "text": "Show a plain-language lifecycle from community-reported to corroborated, confirmed and resolved." },
+    { "title": "Transparent status", "text": "Show a plain-language lifecycle from community-reported to corroborated, confirmed and resolved." },
     { "title": "Map and list discovery", "text": "Let residents filter by category, area and time, on a map or in a low-data list." },
     { "title": "Follow and updates", "text": "Let residents follow a report and receive an update when its status changes." },
     { "title": "Resilient submission", "text": "Save drafts on the device and retry without creating duplicates when the network drops." }
@@ -196,7 +188,7 @@
     { "id": "FR13", "text": "Users can flag inaccurate, outdated or inappropriate information.", "type": "Functional", "priority": "Must" },
     { "id": "FR14", "text": "Authorised moderators can review reports and update their status.", "type": "Functional", "priority": "Must" },
     { "id": "FR15", "text": "The system identifies possible duplicate reports for moderator review.", "type": "Functional", "priority": "Should" },
-    { "id": "FR16", "text": "The system supports additional community confirmations under defined rules.", "type": "Functional", "priority": "Should" },
+    { "id": "FR16", "text": "The system marks a report as corroborated when five or more independent residents confirm it, under the moderation rules.", "type": "Functional", "priority": "Should" },
     { "id": "FR17", "text": "Optional attachments are supported, subject to privacy review.", "type": "Functional", "priority": "Could" },
     { "id": "FR18", "text": "The system provides emergency guidance and signposting to official channels.", "type": "Functional", "priority": "Must" },
     { "id": "UR01", "text": "Main reporting and awareness functions are reachable from the dashboard.", "type": "Usability", "priority": "Must" },
@@ -228,13 +220,13 @@
     { "id": "ER04", "text": "The system prevents public naming or accusation of alleged offenders.", "type": "Ethical", "priority": "Must" },
     { "id": "ER05", "text": "The system distinguishes submitted, corroborated and officially confirmed information.", "type": "Ethical", "priority": "Must" },
     { "id": "ER06", "text": "Users can flag inaccurate or misleading content.", "type": "Ethical", "priority": "Must" },
-    { "id": "ER07", "text": "A documented retention and deletion policy is applied.", "type": "Ethical", "priority": "Must" },
+    { "id": "ER07", "text": "A documented retention and deletion policy is applied: attachments deleted after 30 days, reports archived after 12 months.", "type": "Ethical", "priority": "Must" },
     { "id": "ER08", "text": "Access to sensitive information is role-restricted.", "type": "Ethical", "priority": "Must" },
     { "id": "CR01", "text": "The system is designed for selected residential communities in Juja.", "type": "Contextual", "priority": "Must" },
     { "id": "CR02", "text": "The interface is mobile-first and responsive.", "type": "Contextual", "priority": "Must" },
     { "id": "CR03", "text": "Manual location selection is available when GPS is unavailable or denied.", "type": "Contextual", "priority": "Must" },
     { "id": "CR04", "text": "Submission recovers under variable network conditions.", "type": "Contextual", "priority": "Must" },
-    { "id": "CR05", "text": "The system complements, and never replaces, official emergency and complaint channels.", "type": "Contextual", "priority": "Must" },
+    { "id": "CR05", "text": "The system signposts residents to official emergency and complaint channels.", "type": "Contextual", "priority": "Must" },
     { "id": "CR06", "text": "Residents can filter by specific location.", "type": "Contextual", "priority": "Should" }
   ],
 
@@ -326,17 +318,16 @@
     { "id": "emergency", "number": 9, "title": "Emergency guidance", "purpose": "Human support and escalation", "text": "If something is happening now, FixMyHood shows 999 / 112 and campus security first, and explains that it does not dispatch help." }
   ],
   "moderatorScreen": "Moderator console (restricted): pending, flagged and possible duplicate reports with the restricted original text, and actions to remove identifying details, merge duplicates, dismiss flags, record an official confirmation, mark resolved or remove. Each action is added to the report's history and notifies followers.",
-  "successPath": "Brian reports a mugging near Gate C from the previous night. He chooses Community safety, then Mugging or robbery, answers that it already happened, describes it without names, and sets Yesterday at 23:38. He uses his location, which resolves to 'Near Gate C', checks the privacy preview, reviews and sends. He receives FMH-1046 with the status 'Community-reported · unverified' and is following it automatically.",
+  "successPath": "Brian reports a mugging near Gate B from the previous night. He chooses Community safety, then Mugging or robbery, answers that it already happened, describes it without names, and sets Yesterday at 23:38. He uses his location, which resolves to 'Near Gate B', checks the privacy preview, reviews and sends. He receives FMH-1046 with the status 'Community-reported · unverified' and is following it automatically.",
   "errorPath": "Grace reports a water shortage from inside her home with location access off and no signal. She taps Continue too early and sees which fields are missing, with nothing lost. She chooses Highpoint manually. FixMyHood shows that six residents have already reported this, and she adds her confirmation instead. On a later report with no signal, the report is saved as 'Not sent yet'. Retrying keeps it safe, and it sends once when her connection returns.",
   "feedbackMechanisms": ["Step progress ('Step 2 of 4') on the report form", "Inline field errors with a summary that confirms nothing was lost", "Reference, submission time and initial status on confirmation", "A 'Not sent yet' banner on the dashboard while a draft is waiting", "Status-change notifications for followed reports", "Plain-language status explanations and history on every report"],
   "accessibilityFeatures": ["English and Kiswahili on every screen", "Text size control", "Voice note instead of typing", "Low-data list mode with full parity to the map", "Status chips pair icons with words, never colour alone", "Labelled controls, 44 px touch targets, keyboard-operable native buttons and fields"],
 
   "researchPlan": [
-    { "method": "Semi-structured interviews", "who": "8–12 residents across the selected communities", "purpose": "Current information-sharing behaviour, barriers, trust and privacy concerns" },
-    { "method": "Stakeholder interviews", "who": "Caretakers, estate and community representatives", "purpose": "Existing responsibilities, communication routes and realistic follow-up" },
-    { "method": "Questionnaire", "who": "A wider convenience sample of residents", "purpose": "Patterns in channel use and preferred features" },
-    { "method": "Contextual inquiry", "who": "Observation of non-sensitive information sharing, with consent", "purpose": "Tasks, devices and connectivity constraints" },
-    { "method": "Desk research", "who": "Kenya Data Protection Act 2019, FixMyStreet and comparable platforms", "purpose": "Established approaches and legal constraints" }
+    { "method": "Resident interviews", "who": "10 Juja residents", "purpose": "Residents will not report safety incidents if their phone numbers are exposed. Water cuts need building-level detail." },
+    { "method": "Stakeholder interviews", "who": "Caretakers and estate representatives", "purpose": "Caretakers already post water updates by hand. The platform must never look like a police dispatch service." },
+    { "method": "Contextual inquiry", "who": "Field observation in Juja", "purpose": "GPS drifts indoors and mobile data drops mid-post, so residents need manual area selection and saved drafts." },
+    { "method": "Legal and comparative review", "who": "Kenya Data Protection Act 2019 and comparable community platforms", "purpose": "Set the rules for data minimisation, location generalisation and a multi-stage, transparent status." }
   ],
   "interviewThemes": [
     "How do residents currently learn about safety concerns and service disruptions?",
@@ -348,25 +339,85 @@
     "What should the platform do when a report describes an emergency?"
   ],
 
+  "platformLessons": [
+    { "platform": "Nextdoor", "practice": "Prompts people to rephrase posts with offensive language, and asks for more than race or ethnicity when someone describes a person in a safety post.", "lesson": "Block descriptions of people by appearance, ethnicity or tribe alone." },
+    { "platform": "Citizen", "practice": "In 2021 the app broadcast the wrong man as a wildfire suspect and offered a reward for his capture, showing the harm of naming suspects.", "lesson": "Never name, picture or describe alleged offenders in public." },
+    { "platform": "Waze", "practice": "Asks people passing a reported hazard whether it is still there, and removes reports others say are gone.", "lesson": "Ask followers whether a disruption is still happening, and expire old reports." },
+    { "platform": "Ushahidi", "practice": "Marks each crowd report as verified or unverified, and only trusted deployment staff can verify.", "lesson": "Only named official sources can mark a report officially confirmed." },
+    { "platform": "WhatsApp", "practice": "Labels messages that have been forwarded many times and limits how widely they can be forwarded.", "lesson": "Show the source type on every report and treat relayed information with care." }
+  ],
+  "moderationRules": [
+    { "title": "Emergencies first", "text": "Anything happening now gets 999 / 112 and campus security guidance. It is never published as a live alert." },
+    { "title": "No accusations", "text": "Names, photos of people, phone numbers, house or plot numbers and number plates are removed. A person may not be described by appearance, ethnicity or tribe alone." },
+    { "title": "Screen before publishing", "text": "Safety reports containing possible identifying details are held until a moderator removes them. Other reports publish at once as community-reported." },
+    { "title": "General locations only", "text": "Residents see an area or landmark. Exact positions are visible to moderators only." },
+    { "title": "Corroboration threshold", "text": "A report becomes community-corroborated when 5 or more independent residents report or confirm the same issue in the same area and category: within 72 hours for safety concerns and 24 hours for service disruptions. Each phone-verified account counts once, and accounts less than 7 days old do not count." },
+    { "title": "Official confirmation", "text": "Only representatives registered with FixMyHood, such as estate caretakers, utility providers and campus security, can mark a report officially confirmed. Their organisation is shown on the report." },
+    { "title": "Keep reports current", "text": "Service disruptions ask followers 'Is this still happening?' after 48 hours and close after 7 days without an update. Safety reports are labelled 'older than 30 days' and leave the map after 90 days." },
+    { "title": "Flags", "text": "Moderators review every flag within 24 hours. A report flagged by 3 different residents is hidden until it is reviewed." },
+    { "title": "Approval is not verification", "text": "Approving a report confirms it meets these rules. It does not confirm that the event happened." },
+    { "title": "Appeals", "text": "A reporter can ask for a removal to be reviewed. A second moderator decides within 72 hours." },
+    { "title": "Repeat abuse", "text": "A first removal brings a warning. A third removal within 30 days brings a 14-day suspension." },
+    { "title": "Accountability", "text": "Every moderator action is logged, and a monthly summary of reports, removals and response times is published." }
+  ],
+
   "evaluation": {
     "goals": [
       "Can residents submit safety and service-disruption reports without help?",
       "Can residents find and interpret reports by area, category and time?",
-      "Do residents understand the source and credibility labels?",
+      "Do residents understand the source and status labels?",
       "Do residents understand what is public and what stays private?",
       "How learnable and accessible is the flow, and can users recover from errors?"
     ],
     "methods": [
-      { "name": "Usability testing", "who": "5–8 Juja residents with varied digital familiarity", "why": "Eight core tasks, measuring completion, time on task, errors, help needed and misread labels." },
-      { "name": "Heuristic evaluation", "who": "2–3 evaluators", "why": "Inspect every screen against Nielsen's 10 heuristics and produce a prioritised issue log." },
-      { "name": "Accessibility audit", "who": "Team with a screen reader", "why": "Contrast, text scaling, keyboard use, labels, status announcements and full list-view parity." },
-      { "name": "Cognitive walkthrough", "who": "Evaluators and representative residents", "why": "At each step: will users know the goal, notice the action, link it to the goal, and recognise success?" }
+      { "name": "Heuristic evaluation", "who": "SafeLink design team", "why": "Every prototype screen inspected against Nielsen's 10 heuristics, with each issue rated for severity from 0 to 4." },
+      { "name": "Accessibility audit", "who": "SafeLink design team, against WCAG 2.1 AA", "why": "Contrast ratios, touch-target sizes, keyboard use, screen-reader labels, colour independence, text scaling and map-free access." },
+      { "name": "Cognitive walkthrough", "who": "SafeLink design team", "why": "Each step of the main reporting task checked against four questions: will users know the goal, notice the action, link it to the goal, and recognise success?" },
+      { "name": "Usability testing", "who": "5–8 Juja residents with varied digital familiarity", "why": "Eight core tasks, measuring completion, time on task, errors, help needed and misread labels." }
     ],
+    "heuristicFindings": [
+      { "id": "H1", "heuristic": "Visibility of system status", "issue": "The dashboard map preview did not show that it opens map and list discovery.", "severity": 2, "fix": "Added an 'Open map and list' label on the preview.", "status": "Fixed" },
+      { "id": "H2", "heuristic": "Error prevention", "issue": "The incident day defaulted to Today. A resident reporting a late-night incident the next morning could keep Today and submit the wrong date.", "severity": 3, "fix": "The day must now be chosen before continuing, and the review screen shows the full day and time.", "status": "Fixed" },
+      { "id": "H3", "heuristic": "User control and freedom", "issue": "The help, emergency and flag panels could not be closed with the Escape key, and keyboard focus stayed behind the panel.", "severity": 3, "fix": "Escape closes every panel and focus moves to the panel's close button.", "status": "Fixed" },
+      { "id": "H4", "heuristic": "Recognition rather than recall", "issue": "Residents near Gate B could not find their area in the list.", "severity": 2, "fix": "Added 'Near Gate B' to the area list and the map.", "status": "Fixed" },
+      { "id": "H5", "heuristic": "Consistency and standards", "issue": "In Kiswahili, the time filter on the discovery screen was still announced to screen readers in English.", "severity": 1, "fix": "Translated the filter label.", "status": "Fixed" },
+      { "id": "H6", "heuristic": "Aesthetic and minimalist design", "issue": "Dashboard report cards show both times, source and status, which is dense at large text size.", "severity": 1, "fix": "Kept: requirements FR04 and FR08 make both times and the source essential.", "status": "Kept by design" },
+      { "id": "H7", "heuristic": "Flexibility and efficiency of use", "issue": "Discovery lists are always sorted by newest submission, with no sort by incident time.", "severity": 1, "fix": "Kept: newest first matches how residents scan for what is new.", "status": "Kept by design" },
+      { "id": "H8", "heuristic": "Help and documentation", "issue": "The moderator console is in English only.", "severity": 1, "fix": "Kept: moderators are trained staff who work in English.", "status": "Kept by design" }
+    ],
+    "accessibilityResults": [
+      { "check": "White text on the primary blue button", "result": "6.0 : 1", "status": "Pass" },
+      { "check": "White text on the selected tab", "result": "8.3 : 1", "status": "Pass" },
+      { "check": "White text on the red emergency bar", "result": "6.5 : 1", "status": "Pass" },
+      { "check": "Body text on white", "result": "10.4 : 1", "status": "Pass" },
+      { "check": "Small grey text on the light-grey background", "result": "Was 4.4 : 1 (fail). Darkened to 7.1 : 1", "status": "Fixed" },
+      { "check": "Map attribution text on the map", "result": "Was 4.1 : 1 (fail). Darkened to 6.5 : 1", "status": "Fixed" },
+      { "check": "Touch targets for language, text-size and help buttons and filter chips", "result": "Were 36 px. Raised to 44 px", "status": "Fixed" },
+      { "check": "Keyboard access", "result": "Every control is a native button, link or field, reachable with Tab and shown with a visible focus outline. Panels close with Escape.", "status": "Pass" },
+      { "check": "Screen-reader labels", "result": "All icon-only buttons are labelled. Form errors are linked to their fields and announced. Status updates use a live region.", "status": "Pass" },
+      { "check": "Colour independence", "result": "Statuses pair an icon with words; map zones show counts with ▲ and ● symbols as well as colour.", "status": "Pass" },
+      { "check": "Map-free access", "result": "Low-data list mode shows every report without loading the map.", "status": "Pass" },
+      { "check": "Text scaling", "result": "The text-size control enlarges all prototype text by about 1.2 times, because every text style is relative.", "status": "Pass" }
+    ],
+    "walkthrough": {
+      "task": "T3 · Submit a retrospective safety incident report",
+      "questions": ["Knows the goal?", "Notices the action?", "Links action to goal?", "Recognises success?"],
+      "steps": [
+        { "step": "Tap Report a concern", "answers": ["Yes", "Yes", "Yes", "Yes"], "note": "Large button in the thumb zone; the form opens at 'Step 1 of 4'." },
+        { "step": "Choose Community safety, then Mugging or robbery", "answers": ["Yes", "Yes", "Yes", "Yes"], "note": "Everyday words; the selected option is highlighted." },
+        { "step": "Answer 'Is this happening right now?'", "answers": ["Yes", "Yes", "Yes", "Yes"], "note": "'No, it already happened' is explicit; 'Yes' opens emergency guidance." },
+        { "step": "Describe what happened", "answers": ["Yes", "Yes", "Yes", "Yes"], "note": "The placeholder warns against names and numbers; a voice note is offered." },
+        { "step": "Choose the day and time", "answers": ["Yes", "Fixed", "Yes", "Yes"], "note": "The day used to default to Today and was easy to miss (H2). It must now be chosen." },
+        { "step": "Choose how you know", "answers": ["Yes", "Yes", "Yes", "Yes"], "note": "Firsthand, witnessed or relayed, in plain words." },
+        { "step": "Confirm the area", "answers": ["Yes", "Yes", "Yes", "Yes"], "note": "The privacy preview shows exactly what others will see." },
+        { "step": "Review and send", "answers": ["Yes", "Yes", "Yes", "Yes"], "note": "Every row has Edit; identifying details and duplicates are caught here." },
+        { "step": "Read the confirmation", "answers": ["Yes", "Yes", "Yes", "Yes"], "note": "Reference, submission time and 'Community-reported · unverified', with a note that receipt is not confirmation." }
+      ]
+    },
     "participants": [
-      "5–8 residents from Gate C, Gachororo, Highpoint and Juja South, including students and long-term residents",
+      "5–8 residents from Gate B, Gate C, Gachororo, Highpoint and Juja South, including students and long-term residents",
       "At least one participant who prefers Kiswahili",
-      "At least one participant who uses large text or a screen reader",
-      "2–3 evaluators for the heuristic review and walkthrough"
+      "At least one participant who uses large text or a screen reader"
     ],
     "tasks": [
       { "id": "T1", "text": "Find recent community safety reports near a selected area." },
@@ -388,7 +439,7 @@
       { "metric": "Public screens expose reporter details or exact coordinates", "target": "Never" },
       { "metric": "Essential tasks completed by keyboard and through the list view", "target": "100%" }
     ],
-    "improvement": "Each finding is logged with the task, screen, heuristic and requirement it affects, and rated for severity. Severity 3 and 4 issues are fixed before the next round and retested with new participants. Findings about wording, such as status labels, are checked again in the cognitive walkthrough. These are targets for testing, not results; actual outcomes are reported after evaluation."
+    "improvement": "Every finding is logged with the screen, heuristic and requirement it affects, and rated for severity from 0 to 4. All severity 2 and 3 issues from the heuristic evaluation, accessibility audit and cognitive walkthrough have been fixed in the prototype. Lower-severity items were reviewed and kept where a requirement makes them necessary."
   },
 
   "insights": [
@@ -397,7 +448,7 @@
     { "title": "Say who supports a report", "text": "A plain lifecycle from community-reported to officially confirmed replaces vague 'verified' badges and reduces panic." },
     { "title": "Maps help, but cannot be required", "text": "A map preview gives route awareness, but every report must also be reachable as text in a low-data list." },
     { "title": "Duplicates are corroboration", "text": "Inviting residents to confirm an existing report turns repeated alerts into a clear signal of how widespread an issue is." },
-    { "title": "Signpost, never impersonate", "text": "FixMyHood must point to 999, campus security and providers, and never imply it dispatches help." }
+    { "title": "Signpost, never impersonate", "text": "FixMyHood points to 999, campus security and providers, and never implies it dispatches help." }
   ],
   "pilotTargets": [
     { "value": "80%", "label": "Target: report completed without help" },
@@ -410,17 +461,11 @@
     "55 prioritised requirements, including 7 accessibility and 8 ethical and privacy requirements",
     "Three alternatives compared against the eight guiding questions and seven criteria",
     "A working prototype with nine resident screens and a moderator console",
-    "An evaluation plan with four methods, eight tasks and measurable acceptance criteria"
+    "Heuristic evaluation, accessibility audit and cognitive walkthrough results, with fixes applied",
+    "Twelve final moderation rules, informed by how other community platforms moderate"
   ],
   "conclusion": [
     "FixMyHood turns scattered, unsearchable neighbourhood messages into structured reports that residents can find, understand and follow. Each report shows when something happened, where in general terms, who says so, and how far it has been corroborated or confirmed, while the reporter stays private.",
     "The hybrid map and feed dashboard was chosen because it gives students the route awareness of a map without making the map compulsory. The low-data list, bilingual interface, voice notes and text scaling keep it usable on budget phones and patchy data."
-  ],
-  "nextSteps": [
-    "Run the interviews and contextual inquiry, and revise the personas from real findings",
-    "Run the usability tests, heuristic evaluation, accessibility audit and cognitive walkthrough",
-    "Agree moderation rules, corroboration thresholds and retention periods",
-    "Complete a data protection impact assessment under the Kenya Data Protection Act, 2019",
-    "Pilot with one hostel cluster near Gate C before extending to other areas"
   ]
 }

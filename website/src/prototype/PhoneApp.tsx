@@ -1,4 +1,4 @@
-import type { Dispatch, ReactNode } from 'react';
+import { useEffect, useRef, type Dispatch, type ReactNode } from 'react';
 import { Bell, CheckCircle2, MessageSquare, Phone, TriangleAlert, X } from 'lucide-react';
 import { dictionaries } from './i18n';
 import { emergencyContacts, statusMeta, type Status } from './data';
@@ -25,6 +25,18 @@ function toastText(raw: string, props: ScreenProps) {
 }
 
 function Sheet({ title, onClose, children, tone = 'default', t }: { title: string; onClose: () => void; children: ReactNode; tone?: 'default' | 'danger'; t: ScreenProps['t'] }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  // Heuristic finding H3: move focus into the panel and let Escape close it.
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseRef.current();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   return (
     <div className="absolute inset-0 z-30 flex items-end bg-navy-950/60" role="dialog" aria-modal="true" aria-labelledby="fmh-sheet-title">
       <div className="max-h-[85%] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-lift">
@@ -32,7 +44,7 @@ function Sheet({ title, onClose, children, tone = 'default', t }: { title: strin
           <h2 id="fmh-sheet-title" className={`font-display fs-xl font-bold ${tone === 'danger' ? 'text-red-800' : 'text-navy-900'}`}>
             {title}
           </h2>
-          <button type="button" aria-label={t.close} onClick={onClose} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-100">
+          <button ref={closeRef} type="button" aria-label={t.close} onClick={onClose} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-accent-100">
             <X className="h-5 w-5" aria-hidden />
           </button>
         </div>

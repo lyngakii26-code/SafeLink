@@ -22,7 +22,7 @@ function Chips<V extends string>({
           type="button"
           aria-pressed={value === o.v}
           onClick={() => onChange(o.v)}
-          className={`min-h-9 shrink-0 rounded-full px-3 fs-xs font-semibold ring-1 transition ${
+          className={`min-h-11 shrink-0 rounded-full px-3 fs-xs font-semibold ring-1 transition ${
             value === o.v ? 'bg-navy-900 text-white ring-navy-900' : 'bg-white text-slate-700 ring-slate-300 hover:ring-navy-900'
           }`}
         >
@@ -59,7 +59,7 @@ export default function DiscoverScreen(props: ScreenProps) {
           ]}
         />
         <Chips
-          label="Time"
+          label={t.time}
           value={f.range}
           onChange={(v) => set({ range: v })}
           options={[
@@ -91,7 +91,7 @@ export default function DiscoverScreen(props: ScreenProps) {
               disabled={!mapAllowed}
               aria-pressed={view === 'map'}
               onClick={() => set({ view: 'map' })}
-              className={`flex min-h-9 items-center gap-1 rounded-full px-2.5 fs-xs font-semibold disabled:opacity-40 ${view === 'map' ? 'bg-navy-900 text-white' : 'text-slate-700'}`}
+              className={`flex min-h-11 items-center gap-1 rounded-full px-2.5 fs-xs font-semibold disabled:opacity-40 ${view === 'map' ? 'bg-navy-900 text-white' : 'text-slate-700'}`}
             >
               <MapIcon className="h-3.5 w-3.5" aria-hidden /> {t.map}
             </button>
@@ -99,7 +99,7 @@ export default function DiscoverScreen(props: ScreenProps) {
               type="button"
               aria-pressed={view === 'list'}
               onClick={() => set({ view: 'list' })}
-              className={`flex min-h-9 items-center gap-1 rounded-full px-2.5 fs-xs font-semibold ${view === 'list' ? 'bg-navy-900 text-white' : 'text-slate-700'}`}
+              className={`flex min-h-11 items-center gap-1 rounded-full px-2.5 fs-xs font-semibold ${view === 'list' ? 'bg-navy-900 text-white' : 'text-slate-700'}`}
             >
               <ListIcon className="h-3.5 w-3.5" aria-hidden /> {t.list}
             </button>

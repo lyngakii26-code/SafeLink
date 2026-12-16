@@ -20,7 +20,7 @@ export default function HomeScreen(props: ScreenProps) {
                 type="button"
                 aria-pressed={!state.sim.lowData}
                 onClick={() => state.sim.lowData && dispatch({ type: 'toggleLowData' })}
-                className={`flex min-h-9 items-center gap-1 rounded-full px-2.5 fs-xs font-semibold ${!state.sim.lowData ? 'bg-navy-900 text-white' : 'text-slate-600'}`}
+                className={`flex min-h-11 items-center gap-1 rounded-full px-2.5 fs-xs font-semibold ${!state.sim.lowData ? 'bg-navy-900 text-white' : 'text-slate-600'}`}
               >
                 <MapIcon className="h-3.5 w-3.5" aria-hidden /> {t.mapFeed}
               </button>
@@ -28,7 +28,7 @@ export default function HomeScreen(props: ScreenProps) {
                 type="button"
                 aria-pressed={state.sim.lowData}
                 onClick={() => !state.sim.lowData && dispatch({ type: 'toggleLowData' })}
-                className={`flex min-h-9 items-center gap-1 rounded-full px-2.5 fs-xs font-semibold ${state.sim.lowData ? 'bg-navy-900 text-white' : 'text-slate-600'}`}
+                className={`flex min-h-11 items-center gap-1 rounded-full px-2.5 fs-xs font-semibold ${state.sim.lowData ? 'bg-navy-900 text-white' : 'text-slate-600'}`}
               >
                 <ListIcon className="h-3.5 w-3.5" aria-hidden /> {t.lowData}
               </button>
@@ -54,7 +54,12 @@ export default function HomeScreen(props: ScreenProps) {
               className="block w-full text-left"
               aria-label={t.openMap}
             >
-              <NeighbourhoodMap reports={visible} props={props} height={150} />
+              <span className="relative block">
+                <NeighbourhoodMap reports={visible} props={props} height={150} />
+                <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-navy-900 px-2.5 py-1 fs-xs font-semibold text-white shadow">
+                  <MapIcon className="h-3.5 w-3.5" aria-hidden /> {t.openMap}
+                </span>
+              </span>
             </button>
           )}
 
@@ -72,7 +77,7 @@ export default function HomeScreen(props: ScreenProps) {
                 }}
                 className="flex min-h-14 items-center gap-2 rounded-2xl bg-white p-3 text-left ring-1 ring-slate-200 hover:ring-accent-300"
               >
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${c.tone}`}>
+                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${c.tone}`}>
                   <c.icon className="h-5 w-5" aria-hidden />
                 </span>
                 <span className="fs-sm font-semibold leading-tight text-navy-900">{c.label}</span>
@@ -89,7 +94,7 @@ export default function HomeScreen(props: ScreenProps) {
                   dispatch({ type: 'setFilters', filters: { kind: 'all', area: 'all' } });
                   dispatch({ type: 'go', screen: 'discover' });
                 }}
-                className="min-h-9 fs-xs font-semibold text-accent-700"
+                className="min-h-11 fs-xs font-semibold text-accent-700"
               >
                 {t.seeAll}
               </button>

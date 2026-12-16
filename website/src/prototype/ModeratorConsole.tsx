@@ -37,7 +37,7 @@ export default function ModeratorConsole({ state, dispatch }: { state: State; di
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-navy-900">
                   <sub.icon className="h-4 w-4" aria-hidden /> {sub.label.en} · {areaById(r.area).label.en}
-                  <span className="font-mono text-xs text-slate-500">{r.ref}</span>
+                  <span className="font-mono text-xs text-slate-600">{r.ref}</span>
                   {r.mine && <span className="rounded bg-accent-600 px-1.5 text-[10px] font-bold text-white">NEW</span>}
                 </p>
                 <p className="mt-1 text-xs text-slate-600">

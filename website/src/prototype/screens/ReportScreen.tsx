@@ -137,7 +137,7 @@ function DetailsStep({ state, dispatch, t }: ScreenProps) {
               type="button"
               aria-pressed={d.eventDay === n}
               onClick={() => up({ eventDay: n })}
-              className={`min-h-9 rounded-full px-3 fs-xs font-semibold ring-1 ${d.eventDay === n ? 'bg-navy-900 text-white ring-navy-900' : 'bg-white text-slate-700 ring-slate-300'}`}
+              className={`min-h-11 rounded-full px-3 fs-xs font-semibold ring-1 ${d.eventDay === n ? 'bg-navy-900 text-white ring-navy-900' : 'bg-white text-slate-700 ring-slate-300'}`}
             >
               {n === 0 ? t.today : n === 1 ? t.yesterday : t.daysAgo(n)}
             </button>
@@ -262,7 +262,7 @@ function ReviewStep({ state, dispatch, t }: ScreenProps) {
             <button
               type="button"
               onClick={() => dispatch({ type: 'gotoStep', step: r.step })}
-              className="flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2 fs-xs font-semibold text-accent-700 hover:bg-accent-50"
+              className="flex min-h-11 shrink-0 items-center gap-1 rounded-full px-2 fs-xs font-semibold text-accent-700 hover:bg-accent-50"
               aria-label={`${t.edit} ${r.label}`}
             >
               <Pencil className="h-3.5 w-3.5" aria-hidden /> {t.edit}

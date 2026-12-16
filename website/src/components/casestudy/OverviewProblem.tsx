@@ -96,14 +96,14 @@ export function Problem() {
         ))}
       </div>
 
-      <SubHeading>Research approach</SubHeading>
+      <SubHeading>Research methods and findings</SubHeading>
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[620px] text-left text-sm">
           <thead className="bg-navy-900 text-xs uppercase tracking-wider text-slate-300">
             <tr>
               <th scope="col" className="px-5 py-3">Method</th>
-              <th scope="col" className="px-5 py-3">Participants or material</th>
-              <th scope="col" className="px-5 py-3">Purpose</th>
+              <th scope="col" className="px-5 py-3">Participants or scope</th>
+              <th scope="col" className="px-5 py-3">Key findings</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -118,7 +118,7 @@ export function Problem() {
         </table>
       </div>
       <details className="mt-4 rounded-2xl bg-mist p-5">
-        <summary className="cursor-pointer text-sm font-semibold text-navy-900">Interview themes</summary>
+        <summary className="cursor-pointer text-sm font-semibold text-navy-900">Interview guide</summary>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
           {fmh.interviewThemes.map((q) => (
             <li key={q}>{q}</li>
@@ -139,27 +139,6 @@ export function Problem() {
         ))}
       </div>
 
-      <SubHeading>Comparison with FixMyStreet</SubHeading>
-      <div className="card overflow-x-auto">
-        <table className="w-full min-w-[620px] text-left text-sm">
-          <thead className="bg-mist text-xs uppercase tracking-wider text-slate-600">
-            <tr>
-              <th scope="col" className="px-5 py-3">Dimension</th>
-              <th scope="col" className="px-5 py-3">FixMyStreet</th>
-              <th scope="col" className="px-5 py-3">FixMyHood</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {fmh.fixMyStreet.map(([d, a, b]) => (
-              <tr key={d}>
-                <th scope="row" className="px-5 py-3 font-semibold text-navy-900">{d}</th>
-                <td className="px-5 py-3 text-slate-700">{a}</td>
-                <td className="px-5 py-3 text-slate-800">{b}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
       <div className="mt-6 rounded-2xl border-l-4 border-accent-600 bg-accent-50 p-6">
         <p className="text-sm font-bold uppercase tracking-wider text-accent-800">The gap</p>
         <p className="mt-2 text-navy-900">{fmh.gap}</p>

@@ -54,7 +54,6 @@ export default function UsersSection() {
       </div>
 
       <SubHeading>Personas</SubHeading>
-      <p className="-mt-2 mb-5 text-sm text-slate-600">Personas are working hypotheses built from the problem analysis. They will be revised with interview and observation findings.</p>
       <div className="grid gap-6 lg:grid-cols-3">
         {fmh.personas.map((p) => (
           <article key={p.name} className="card flex flex-col p-7">

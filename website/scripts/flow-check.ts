@@ -18,11 +18,11 @@ const details: Action[] = [
   { type: 'startReport', kind: 'safety' },
   { type: 'updateDraft', patch: { sub: 'mugging' } },
   { type: 'nextStep' },
-  { type: 'updateDraft', patch: { happeningNow: false, description: 'Two people took my phone near Gate C.', eventDay: 1, eventTime: '23:38' } },
+  { type: 'updateDraft', patch: { happeningNow: false, description: 'Two people took my phone near Gate B.', eventDay: 1, eventTime: '23:38' } },
   { type: 'nextStep' },
 ];
 let s = run(initialState(), [...details, { type: 'useGps' }, { type: 'nextStep' }]);
-assert(s.draft.step === 'review' && s.draft.area === 'gate-c', 'GPS resolves to the generalised area "Near Gate C" and reaches review');
+assert(s.draft.step === 'review' && s.draft.area === 'gate-b', 'GPS resolves to the generalised area "Near Gate B" and reaches review');
 s = reducer(s, { type: 'submit' });
 const mine = find(s, 'FMH-1046');
 assert(s.screen === 'confirm' && !!mine, 'report is received with reference FMH-1046');
@@ -34,6 +34,7 @@ let v = run(initialState(), [{ type: 'startReport', kind: 'safety' }, { type: 'n
 assert(v.draft.step === 'what' && v.draft.errors.sub === 'errSub', 'cannot continue without choosing a category');
 v = run(v, [{ type: 'updateDraft', patch: { sub: 'snatching' } }, { type: 'nextStep' }, { type: 'updateDraft', patch: { description: 'short' } }, { type: 'nextStep' }]);
 assert(v.draft.errors.description && v.draft.errors.time && v.draft.description === 'short', 'missing details are flagged and the typed text is kept');
+assert(v.draft.errors.time === 'errDay', 'the incident day must be chosen (heuristic finding H2)');
 v = run(v, [{ type: 'updateDraft', patch: { description: 'Phone snatched at the stage.', eventDay: 0, eventTime: '23:00' } }, { type: 'nextStep' }]);
 assert(v.draft.errors.time === 'errFuture' && v.draft.step === 'details', 'a future incident time is rejected');
 
@@ -43,7 +44,7 @@ let p = run(initialState(), [
   { type: 'startReport', kind: 'safety' },
   { type: 'updateDraft', patch: { sub: 'snatching' } },
   { type: 'nextStep' },
-  { type: 'updateDraft', patch: { happeningNow: false, description: 'A guy called Kevo took it, call 0712345678', eventTime: '08:00' } },
+  { type: 'updateDraft', patch: { happeningNow: false, description: 'A guy called Kevo took it, call 0712345678', eventDay: 0, eventTime: '08:00' } },
   { type: 'nextStep' },
   { type: 'updateDraft', patch: { area: 'witeithie' } },
   { type: 'nextStep' },
@@ -73,14 +74,15 @@ let c = run(initialState(), [
   { type: 'startReport', kind: 'safety' },
   { type: 'updateDraft', patch: { sub: 'hazard' } },
   { type: 'nextStep' },
-  { type: 'updateDraft', patch: { happeningNow: false, description: 'Open drain next to the road.', eventTime: '07:00' } },
+  { type: 'updateDraft', patch: { happeningNow: false, description: 'Open drain next to the road.', eventDay: 0, eventTime: '07:00' } },
   { type: 'nextStep' },
   { type: 'updateDraft', patch: { area: 'container' } },
   { type: 'nextStep' },
   { type: 'submit' },
   { type: 'dupConfirm' },
 ]);
-assert(find(c, 'FMH-1044').status === 'corroborated', 'a third resident report changes the status to Community-corroborated');
+assert(find(c, 'FMH-1044').status === 'corroborated' && find(c, 'FMH-1044').confirmations === 5, 'the fifth independent resident report makes it Community-corroborated');
+assert(find(initialState(), 'FMH-1035').status === 'submitted', 'four reports are not enough for corroboration');
 
 // 6. Offline: saved, retry without duplicates, auto-send
 let o = run(initialState(), [{ type: 'setOnline', online: false }, { type: 'setGps', available: false }, ...details, { type: 'useGps' }]);
@@ -122,7 +124,7 @@ assert(f.sim.lowData && f.filters.view === 'list', 'low-data mode switches disco
 
 // 10. Back keeps answers
 const b = run(initialState(), [...details, { type: 'back' }]);
-assert(b.draft.step === 'details' && b.draft.description.includes('Gate C'), 'Back returns a step and keeps answers');
+assert(b.draft.step === 'details' && b.draft.description.includes('Gate B'), 'Back returns a step and keeps answers');
 
 // 11. Presets
 const expected: Record<PresetId, string> = {

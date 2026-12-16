@@ -70,7 +70,7 @@ export const team: TeamMember[] = [
       'He makes sure decisions such as hosting, mapping and notifications are made with their long-term cost in view.',
     ],
     focus: ['Cost analysis', 'Budgeting', 'Sustainability planning', 'Technology value review'],
-    fixmyhood: 'Reviewed the cost and sustainability of the proposed stack, including hosting, map tiles and why in-app notifications come before SMS.',
+    fixmyhood: 'Reviewed the cost and sustainability of the selected stack, including hosting, map tiles and why in-app notifications come before SMS.',
     email: 'nickimugo@gmail.com',
   },
 ];
