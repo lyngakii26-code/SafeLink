@@ -3,7 +3,7 @@ import type { KeyboardEvent } from 'react';
 import { ChevronLeft, ChevronRight, Download, Maximize2 } from 'lucide-react';
 import { docs } from '../../data/company';
 
-const SLIDE_COUNT = 16;
+const SLIDE_COUNT = 26;
 const slides = Array.from({ length: SLIDE_COUNT }, (_, i) => `/slides/slide-${String(i + 1).padStart(2, '0')}.jpg`);
 
 export default function SlideViewer() {
